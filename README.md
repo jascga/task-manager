@@ -74,3 +74,17 @@ daemon (常驻 30秒轮询)
 ## License
 
 MIT
+
+## MeoW 推送配置（可选）
+
+任务完成时推送到鸿蒙手机：
+
+```bash
+# 设置推送地址（你的 MeoW 专属链接）
+export MEOW_PUSH_URL=https://api.chuckfang.com/你的昵称
+
+# 启动任务
+python3 task_manager.py start "命令" --timeout 600
+```
+
+不配置则不推送，不影响正常使用。

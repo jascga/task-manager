@@ -359,9 +359,12 @@ def push_meow(task, status_label):
     emoji = "✅" if status_label == "completed" else ("⏰" if status_label == "timeout" else "❌")
     msg = f"{emoji} 任务 #{tid} {status_label}！耗时 {elapsed} | {cmd_preview}"
     try:
+        meow_url = os.environ.get("MEOW_PUSH_URL")
+        if not meow_url:
+            return  # 没配推送就不推
         import urllib.request
         encoded = urllib.request.quote(msg, safe='')
-        url = f"https://api.chuckfang.com/85bd212f/{encoded}"
+        url = f"{meow_url}/{encoded}"
         urllib.request.urlopen(url, timeout=5)
     except Exception:
         pass  # 推送失败不影响主流程
